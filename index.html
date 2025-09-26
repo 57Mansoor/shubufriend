@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Special Friend Card</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(270deg, #ff9a9e, #fad0c4, #fbc2eb, #a1c4fd, #c2e9fb);
+      background-size: 1000% 1000%;
+      animation: gradientShift 15s ease infinite;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .card {
+      background: #fff;
+      padding: 30px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0px 12px 40px rgba(0,0,0,0.25);
+      max-width: 450px;
+      animation: fadeIn 1.5s ease-in-out;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card img {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 6px solid #fff;
+      box-shadow: 0 0 25px #ff6f91;
+      object-fit: cover;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card img:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 40px #ff9671;
+    }
+
+    .card h2 {
+      margin: 15px 0 10px;
+      font-size: 28px;
+      background: linear-gradient(to right, #ff6f91, #ff9671, #ffc75f);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: bold;
+    }
+
+    /* Special Words Section */
+    .special-text {
+      font-size: 18px;
+      font-style: italic;
+      color: #555;
+      margin: 15px 0 20px;
+      line-height: 1.6;
+      background: linear-gradient(to right, #ff758c, #ff7eb3, #ffa69e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 500;
+      text-shadow: 0px 0px 8px rgba(255, 118, 140, 0.4);
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 8px #ff8ba7, 0 0 15px #ffb3c6; }
+      to { text-shadow: 0 0 15px #ff4f81, 0 0 25px #ff80ab; }
+    }
+
+    /* Custom audio button */
+    .audio-btn {
+      margin-top: 10px;
+      background: linear-gradient(45deg, #ff6f91, #ff9671);
+      border: none;
+      padding: 15px 30px;
+      border-radius: 50px;
+      font-size: 18px;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0px 8px 20px rgba(0,0,0,0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .audio-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0px 12px 30px rgba(0,0,0,0.4);
+    }
+
+    .audio-btn:active {
+      transform: scale(0.95);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      font-size: 24px;
+      animation: floatUp 4s linear forwards;
+      opacity: 0.9;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) translateX(0) scale(1); opacity: 1; }
+      50% { transform: translateY(-100px) translateX(var(--drift)) scale(1.2); opacity: 0.9; }
+      100% { transform: translateY(-220px) translateX(calc(var(--drift) * 2)) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+     <h2>This is specially made to my best Friend</h2>
+    <!-- Friend Image -->
+    <img src="shubu.jpg" alt="Friend Image">
+    
+    <!-- Friend Name -->
+     
+    <h2>Shabnam Fatima</h2>
+    <h3 style="color:red">Alias shubu</h3>
+    
+    <!-- Special Words -->
+    <p class="special-text">
+      🌸 You are not just a friend,<br>
+      you are the sparkle in my day,<br>
+      the smile in my thoughts,<br>
+      and the most special part of my world. 💖
+            
+    </p>
+    
+    <!-- Custom Audio Button -->
+    <button class="audio-btn" id="playBtn">▶ Play Song</button>
+    
+    <!-- Hidden Audio -->
+    <audio id="myAudio">
+      <source src="music.mp3" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+  </div>
+
+  <script>
+    const audio = document.getElementById("myAudio");
+    const playBtn = document.getElementById("playBtn");
+    let isPlaying = false;
+    let heartInterval;
+
+    // heart colors
+    const hearts = ["❤️", "💖", "💜", "💛", "💙"];
+
+    playBtn.addEventListener("click", () => {
+      if (isPlaying) {
+        audio.pause();
+        playBtn.textContent = "▶ Play Song";
+        clearInterval(heartInterval);
+      } else {
+        audio.play();
+        playBtn.textContent = "⏸ Pause Song";
+        startHearts();
+      }
+      isPlaying = !isPlaying;
+    });
+
+    function startHearts() {
+      heartInterval = setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+        document.body.appendChild(heart);
+
+        // random horizontal position
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.bottom = "0px";
+
+        // random size
+        heart.style.fontSize = (20 + Math.random() * 25) + "px";
+
+        // random drift (left/right floating)
+        const drift = (Math.random() - 0.5) * 200 + "px";
+        heart.style.setProperty("--drift", drift);
+
+        // remove after animation
+        setTimeout(() => {
+          heart.remove();
+        }, 4000);
+      }, 500);
+    }
+  </script>
+</body>
+</html>
